@@ -825,6 +825,11 @@ body.has-error .ledger-shell,body.has-error .hero-cta{opacity:.35;pointer-events
       var lx = 260 + lr * Math.cos(theta), ly = 260 + lr * Math.sin(theta) + 3;
       var cos = Math.cos(theta);
       var anchor = cos > 0.25 ? "start" : cos < -0.25 ? "end" : "middle";
+      // Keep every label fully inside the viewBox (x 18..598) on narrow panels:
+      // clamp the anchor x using a conservative monospace width estimate.
+      var est = esc(short).length * 7 + 6;
+      if (anchor === "end") lx = Math.max(lx, 18 + est);
+      else if (anchor === "start") lx = Math.min(lx, 598 - est);
       if (isOk) {
         b += '<g class="scope-blip' + (isTop ? " top" : "") + '" data-i="' + i + '" style="animation-delay:' + (REDUCED ? 0 : 0.12 + i * 0.11) + 's"><circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (br + 6).toFixed(1) + '" fill="' + c + '" opacity=".13"/><circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + br.toFixed(1) + '" fill="' + (isTop ? "#ffb454" : c) + '" stroke="#060b09" stroke-width="1.5"/></g>';
       } else {
