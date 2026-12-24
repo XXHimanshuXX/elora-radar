@@ -133,7 +133,7 @@ img,svg{max-width:100%}
 .stat-val .of{font-family:var(--serif);font-size:.58em;color:var(--faint);letter-spacing:0}
 .stat.is-hot .stat-val{color:var(--hot)}
 .stat.is-hot .stat-label i{background:var(--hot)}
-.stat-sub{margin-top:9px;font-family:var(--mono);font-size:9px;letter-spacing:.04em;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat-sub{margin-top:9px;font-family:var(--mono);font-size:9px;line-height:1.45;letter-spacing:.04em;color:var(--faint);overflow-wrap:anywhere}
 .stat-sub b{color:var(--ink-2);font-weight:500}
 /* ---------- section furniture ---------- */
 .section{padding-top:clamp(42px,6vw,84px)}
@@ -300,6 +300,7 @@ img,svg{max-width:100%}
 .spark-wide .sw-dot{fill:var(--hot)}
 
 .wire-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.wire-list.is-expanded{max-height:520px;overflow-y:auto;padding-right:8px}
 .wire-list li{border-bottom:1px solid var(--line)}
 .wire-list a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:baseline;padding:13px 4px 13px 0;text-decoration:none;color:var(--ink);transition:color .16s,padding .2s}
 .wire-list a:hover{color:var(--hot);padding-left:8px}
@@ -572,7 +573,7 @@ body.has-error .ledger-shell,body.has-error .hero-cta{opacity:.35;pointer-events
         <label class="search" for="q">
           <span class="sr-only">Search signals by title, description, topic or author</span>
           <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="4.6" stroke="currentColor" stroke-width="1.5"/><path d="m10.6 10.6 3.4 3.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-          <input id="q" type="search" placeholder="Search signals — try “agent”, “Claude”, “open model”…" autocomplete="off" spellcheck="false" enterkeyhint="search">
+          <input id="q" type="search" placeholder="Search signals (agent, Claude…)" autocomplete="off" spellcheck="false" enterkeyhint="search">
           <kbd aria-hidden="true">/</kbd>
         </label>
         <div class="seg" role="group" aria-label="Sort signals">
@@ -791,7 +792,7 @@ body.has-error .ledger-shell,body.has-error .hero-cta{opacity:.35;pointer-events
     $("st-live-sub").innerHTML = s.live_sources === s.total_sources ? "every feed answered" : "<b>" + (s.total_sources - s.live_sources) + "</b> feed" + (s.total_sources - s.live_sources === 1 ? "" : "s") + " missed this sweep";
     $("st-top").textContent = fixed1(s.top_score);
     var top = MODEL.items[0];
-    $("st-top-sub").innerHTML = top ? esc(top.title.length > 34 ? top.title.slice(0, 33) + "…" : top.title) : "no signals scored";
+    $("st-top-sub").innerHTML = top ? esc(top.title.length > 56 ? top.title.slice(0, 55) + "…" : top.title) : "no signals scored";
     $("st-med").textContent = fixed1(s.median_score);
     $("st-new").textContent = fmtInt(s.new_items);
     $("st-new-sub").textContent = s.new_items ? "first seen in the latest run" : "none new since the last sweep";
@@ -964,7 +965,7 @@ body.has-error .ledger-shell,body.has-error .hero-cta{opacity:.35;pointer-events
       if (series.length < 2) spark = '<span class="spark-empty">awaiting more sweeps</span>';
       else spark = sparkSVG(series, 76, 24, "") + '<span class="spark-empty">' + fmtInt(series[series.length - 1]) + "</span>";
       h += '<article class="src-card' + (ok ? "" : " is-down") + '" style="--sc:' + c + '">' +
-        '<div class="src-card-top"><span class="src-glyph ' + esc(s.id) + '"><i></i>' + esc(s.icon || s.id.slice(0, 2).toUpperCase()) + "<span>" + esc(s.id === "github" ? "TRENDING" : s.id === "rising" ? "NEW REPOS" : "FEED") + "</span></span>" +
+        '<div class="src-card-top"><span class="src-glyph ' + esc(s.id) + '"><i aria-hidden="true"></i><span aria-hidden="true">' + esc(s.icon || s.id.slice(0, 2).toUpperCase()) + "</span><span>" + esc(s.id === "github" ? "TRENDING" : s.id === "rising" ? "NEW REPOS" : "FEED") + "</span></span>" +
         '<span class="src-state' + (ok ? "" : " down") + '"><i></i>' + (ok ? "Nominal" : "Unavailable") + "</span></div>" +
         '<h3 class="src-name">' + esc(s.name) + "</h3>" +
         '<p class="src-blurb">' + (ok ? esc(s.blurb || "Live feed.") : esc(s.error ? "This feed missed the sweep: " + s.error.slice(0, 140) : "This feed did not answer this sweep. It will be retried next hour.")) + "</p>" +
@@ -998,11 +999,13 @@ body.has-error .ledger-shell,body.has-error .hero-cta{opacity:.35;pointer-events
       var pts = sparkPoints(vals, W, H, p);
       var area = pts ? pts + " " + (W - p).toFixed(1) + "," + (H - 1) + " " + p + "," + (H - 1) : "";
       var first = runs[0], last = runs[runs.length - 1], delta = vals[vals.length - 1] - vals[vals.length - 2];
-      var trend = '<div class="history-strip"><span style="display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap"><b>' + runs.length + " stored sweeps</b> " + (delta > 0 ? "▲ +" + delta : delta < 0 ? "▼ " + delta : "± 0") + " vs previous</span>" +
+      var firstStamp = String(first.t || "").slice(5, 10) + " " + String(first.t || "").slice(11, 16) + "Z";
+      var lastStamp = String(last.t || "").slice(5, 10) + " " + String(last.t || "").slice(11, 16) + "Z";
+      var trend = '<div class="history-strip"><span style="display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap"><b>' + runs.length + " sweeps</b> · prev " + (delta > 0 ? "▲ +" + delta : delta < 0 ? "▼ " + delta : "± 0") + "</span>" +
         '<svg class="spark-wide" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Total items tracked across the last ' + runs.length + ' sweeps, from ' + fmtInt(vals[0]) + " to " + fmtInt(vals[vals.length - 1]) + '">' +
         '<defs><linearGradient id="sparkfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb454" stop-opacity=".3"/><stop offset="1" stop-color="#ffb454" stop-opacity="0"/></linearGradient></defs>' +
         '<polygon class="sw-area" points="' + area + '"/><polyline class="sw-line" points="' + pts + '"/><circle class="sw-dot" cx="' + pts.split(" ").pop().split(",")[0] + '" cy="' + pts.split(" ").pop().split(",")[1] + '" r="2.4"/></svg>' +
-        '<span><b>' + fmtInt(vals[0]) + " → " + fmtInt(vals[vals.length - 1]) + "</b> items · " + esc(String(first.t).slice(11, 16)) + "Z → " + esc(String(last.t).slice(11, 16)) + "Z</span></div>";
+        '<span> · range <b>' + fmtInt(vals[0]) + " → " + fmtInt(vals[vals.length - 1]) + "</b> · " + esc(firstStamp.trim()) + " → " + esc(lastStamp.trim()) + "</span></div>";
       hist = trend;
     }
     $("move-panel").innerHTML = '<div class="move-cols">' + col("Gaining heat", up, "up") + col("Losing heat", down, "down") + "</div>" + hist;
@@ -1017,6 +1020,7 @@ body.has-error .ledger-shell,body.has-error .hero-cta{opacity:.35;pointer-events
       return "<li>" + (x.url ? '<a href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer" title="' + esc(x.title) + '">' + inner + "</a>" : "<div style=\"display:grid;gap:8px;padding:13px 0\">" + inner + "</div>") + "</li>";
     }).join("");
     if (w.length > 8) h += '<li style="border-bottom:0"><button type="button" class="chip" id="wire-toggle" aria-expanded="' + (state.wireAll ? "true" : "false") + '" style="margin-top:10px">' + (state.wireAll ? "Collapse the wire" : "Show all " + w.length + " headlines") + "</button></li>";
+    list.classList.toggle("is-expanded", state.wireAll);
     list.innerHTML = h;
   }
 
@@ -1039,7 +1043,7 @@ body.has-error .ledger-shell,body.has-error .hero-cta{opacity:.35;pointer-events
       state.sort = b.getAttribute("data-sort"); state.asc = false; state.limit = PAGE; renderLedger();
     });
     $("asc").addEventListener("click", function () { state.asc = !state.asc; state.limit = PAGE; renderLedger(); });
-    $("load-more").addEventListener("click", function () { state.limit += PAGE * 2; renderLedger(); var rows = $("ledger-list").children; if (rows[state.limit - PAGE * 2]) rows[state.limit - PAGE * 2].scrollIntoView({ block: "nearest", behavior: REDUCED ? "auto" : "smooth" }); });
+    $("load-more").addEventListener("click", function () { var prev = state.limit; state.limit += PAGE; renderLedger(); var rows = $("ledger-list").children; if (rows[prev]) rows[prev].scrollIntoView({ block: "nearest", behavior: REDUCED ? "auto" : "smooth" }); });
     $("empty-reset").addEventListener("click", resetLens);
     $("wire-list").addEventListener("click", function (e) { var b = e.target.closest ? e.target.closest("#wire-toggle") : null; if (b) { state.wireAll = !state.wireAll; renderWire(); } });
     $("btn-retry").addEventListener("click", load);

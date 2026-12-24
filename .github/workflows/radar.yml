@@ -2,7 +2,7 @@ name: Radar
 
 on:
   schedule:
-    - cron: '7 * * * *'
+    - cron: '7 */4 * * *'
   workflow_dispatch:
   push:
     paths:
