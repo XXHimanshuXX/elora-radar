@@ -7,7 +7,7 @@ on:
   push:
     paths:
       - 'scripts/**'
-      - 'docs/**'
+      - 'docs/index.html'
       - '.github/workflows/radar.yml'
 
 permissions:
@@ -42,10 +42,16 @@ jobs:
           git add docs/data
           if git diff --cached --quiet; then
             echo "No data change; nothing to commit."
-          else
-            git commit -m "chore(data): hourly radar snapshot $(date -u +%FT%H:%MZ)"
-            git push
+            exit 0
           fi
+          git commit -m "chore(data): hourly radar snapshot $(date -u +%FT%H:%MZ)"
+          for attempt in 1 2 3; do
+            if git push; then exit 0; fi
+            echo "Push rejected; rebasing on remote and retrying (attempt $attempt)."
+            git pull --rebase origin main
+          done
+          echo "Could not push radar snapshot after 3 attempts." >&2
+          exit 1
 
   deploy:
     needs: collect
