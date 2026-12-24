@@ -103,7 +103,10 @@ def recency_factor(hours):
 
 
 def clip(text, n=260):
-    text = re.sub(r"\s+", " ", htmllib.unescape(text or "")).strip()
+    # Some feeds (Lobsters, GitHub trending) hand back HTML in titles/descriptions.
+    # Strip tags before collapsing whitespace so the dashboard never prints markup.
+    text = strip_tags(text or "")
+    text = re.sub(r"\s+", " ", text).strip()
     return text[: n - 1] + "\u2026" if len(text) > n else text
 
 
