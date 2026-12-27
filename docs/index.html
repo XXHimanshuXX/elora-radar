@@ -81,9 +81,14 @@ img,svg{max-width:100%}
 .dateline{display:flex;align-items:center;gap:14px;font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.17em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
 .dateline .dl-brand{color:var(--hot)}
 .dateline .dl-rule{flex:1;height:1px;background:var(--line);min-width:12px}
-.dateline .dl-right{display:inline-flex;align-items:center;gap:9px;letter-spacing:.1em}
+.dateline .dl-right{display:inline-flex;align-items:center;gap:9px;letter-spacing:.1em;flex-wrap:wrap;justify-content:flex-end}
 .dateline .dl-right i{width:5px;height:5px;border-radius:50%;background:var(--hot);box-shadow:0 0 0 0 rgba(255,180,84,.55);animation:pulse-dot 2.6s ease-out infinite;flex:none}
+.dateline .dl-right.is-stale-amber i{background:var(--hot);box-shadow:0 0 0 3px rgba(255,180,84,.18);animation:none}
+.dateline .dl-right.is-stale-red i{background:var(--down);box-shadow:0 0 0 3px rgba(255,116,104,.22);animation:none}
 .dateline .dl-rel{color:var(--faint)}
+.stale-badge{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:999px;font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;line-height:1.35;white-space:nowrap}
+.stale-badge.amber{color:var(--hot);background:rgba(255,180,84,.12);border:1px solid rgba(255,180,84,.42)}
+.stale-badge.red{color:var(--down);background:rgba(255,116,104,.12);border:1px solid rgba(255,116,104,.46)}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(330px,.7fr);align-items:center;gap:clamp(24px,4vw,58px);margin-top:clamp(26px,4vw,48px)}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-2);margin:0 0 22px}
 .eyebrow::before{content:"";width:22px;height:1px;background:var(--hot)}
@@ -175,6 +180,10 @@ img,svg{max-width:100%}
 .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#0a120e}
 .chip[aria-pressed="true"] .ct{color:rgba(10,18,14,.62)}
 .chip[aria-pressed="true"] .dot{background:#0a120e}
+.chip.is-empty{opacity:.55}
+.lens-bar{display:flex;align-items:center;gap:10px;padding-top:11px;border-top:1px dashed var(--line)}
+.lens-label{font-family:var(--mono);font-size:9px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);flex:none}
+.lens-bar .chips{flex:1;min-width:0}
 .controls-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:13px;border-top:1px solid var(--line);font-family:var(--mono);font-size:10px;letter-spacing:.07em;color:var(--muted)}
 .controls-foot .showing b{color:var(--ink);font-weight:500}
 .controls-foot .reset{appearance:none;background:none;border:0;padding:0;font:inherit;color:var(--hot);cursor:pointer;text-decoration:underline;text-decoration-color:rgba(255,180,84,.4);text-underline-offset:3px}
@@ -362,6 +371,12 @@ body:not(.has-error) .boot{display:none}
 body.is-loading .boot[data-state="loading"]{display:block}
 body.is-loading .boot[data-state="error"],body.has-error .boot[data-state="loading"]{display:none}
 body.has-error .ledger-shell,body.has-error .hero-cta{opacity:.35;pointer-events:none}
+.offline-banner{display:flex;align-items:center;justify-content:space-between;gap:14px 20px;flex-wrap:wrap;margin:20px 0 0;padding:13px 18px;border:1px solid rgba(255,180,84,.36);border-radius:14px;background:rgba(255,180,84,.07);color:var(--ink-2);font-size:13px;line-height:1.55}
+.offline-banner-main{display:flex;align-items:flex-start;gap:10px;min-width:0;flex:1 1 320px}
+.offline-banner-dot{width:7px;height:7px;border-radius:50%;background:var(--hot);margin-top:6px;flex:none}
+.offline-banner strong{color:var(--hot);font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-right:8px}
+.offline-banner code{font-family:var(--mono);font-size:11px;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid var(--line);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+.offline-banner .btn-ghost{padding:8px 14px;font-size:9.5px;flex:none}
 
 @keyframes sweep{to{transform:rotate(360deg)}}
 @keyframes pulse-dot{0%{box-shadow:0 0 0 0 rgba(255,180,84,.5)}70%{box-shadow:0 0 0 6px rgba(255,180,84,0)}100%{box-shadow:0 0 0 0 rgba(255,180,84,0)}}
@@ -397,8 +412,9 @@ body.has-error .ledger-shell,body.has-error .hero-cta{opacity:.35;pointer-events
   .nav-links a.nav-gh .gh-full{display:none}
   .nav-links a.nav-gh .gh-short{display:inline}
   .brand-name{font-size:23px}
-  .dateline{font-size:9px;letter-spacing:.12em;gap:10px}
+  .dateline{font-size:9px;letter-spacing:.12em;gap:8px 10px;flex-wrap:wrap;white-space:normal}
   .dateline .dl-x{display:none}
+  .dateline .dl-right{justify-content:flex-start}
   .hero h1{font-size:clamp(2.75rem,13.6vw,4.25rem)}
   .hero-lede{font-size:15.5px;margin-top:20px}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:32px}
@@ -424,6 +440,8 @@ body.has-error .ledger-shell,body.has-error .hero-cta{opacity:.35;pointer-events
   .chips{gap:6px;flex-wrap:nowrap;overflow-x:auto;margin-inline:-14px;padding:2px 14px 6px;scrollbar-width:none}
   .chips::-webkit-scrollbar{display:none}
   .chip{flex:none;padding:7px 11px}
+  .lens-bar{align-items:flex-start;flex-direction:column;gap:8px}
+  .lens-bar .chips{width:calc(100% + 28px)}
   .src-grid{grid-template-columns:1fr 1fr;gap:9px}
   .src-card{padding:15px 14px 14px}
   .src-name{font-size:1.42rem}
@@ -489,10 +507,11 @@ body.has-error .ledger-shell,body.has-error .hero-cta{opacity:.35;pointer-events
     <div class="dateline">
       <span class="dl-brand">ELORA Radar</span>
       <span class="dl-rule" aria-hidden="true"></span>
-      <span class="dl-right">
+      <span class="dl-right" id="updated-wrap">
         <i aria-hidden="true"></i>
         <span class="dl-x">Updated&nbsp;</span><time id="updated-ist">—</time>
         <span class="dl-rel" id="updated-rel"></span>
+        <span class="stale-badge" id="stale-badge" hidden role="status" aria-live="polite"></span>
       </span>
     </div>
 
@@ -508,7 +527,7 @@ body.has-error .ledger-shell,body.has-error .hero-cta{opacity:.35;pointer-events
       </div>
 
       <div class="scope-panel" role="img" aria-label="Signal scope: each live source plotted by its median heat and item volume">
-        <div class="scope-label"><span>Source scope</span><span class="live"><i></i>Live feed</span></div>
+        <div class="scope-label"><span>Source scope</span><span class="live"><i></i><span id="scope-live-label">Live feed</span></span></div>
         <div class="scope-stage">
           <svg id="scope-svg" viewBox="18 -16 580 580" aria-hidden="true">
             <defs>
@@ -556,6 +575,13 @@ body.has-error .ledger-shell,body.has-error .hero-cta{opacity:.35;pointer-events
       <p style="margin-top:14px"><button class="btn-ghost" type="button" id="btn-retry">Try again</button></p>
       <p style="margin-top:18px;font-size:12.5px">If you opened this file directly from disk, browsers block local data fetches. Serve it instead, e.g. <code>python -m http.server -d docs 8000</code>.</p>
     </div>
+    <div class="offline-banner" id="offline-banner" role="status" aria-live="polite" hidden>
+      <div class="offline-banner-main">
+        <span class="offline-banner-dot" aria-hidden="true"></span>
+        <span id="offline-detail"><strong>Offline fallback</strong>Showing embedded snapshot. Live feed could not be loaded.</span>
+      </div>
+      <button class="btn-ghost" type="button" id="btn-retry-offline">Retry live feed</button>
+    </div>
   </div>
 
   <!-- ============ LEDGER ============ -->
@@ -587,6 +613,10 @@ body.has-error .ledger-shell,body.has-error .hero-cta{opacity:.35;pointer-events
         </button>
       </div>
       <div class="chips" id="chips" role="group" aria-label="Filter by source"></div>
+      <div class="lens-bar" role="group" aria-label="Filter by personal relevance lens">
+        <span class="lens-label">Lens</span>
+        <div class="chips" id="lens-chips"></div>
+      </div>
       <div class="controls-foot">
         <span class="showing" id="showing" aria-live="polite">Showing <b>—</b></span>
         <span id="filter-state"></span>
@@ -703,10 +733,19 @@ body.has-error .ledger-shell,body.has-error .hero-cta{opacity:.35;pointer-events
 (function () {
   "use strict";
   var DATA = "data/radar.json", HIST = "data/history.json";
+  var FALLBACK_RADAR = {"generated_at":"2026-12-24T14:39:25Z","epoch":1798123165,"window":"rolling 24h - 7d per source","sources":[{"id":"hn","name":"Hacker News","icon":"HN","color":"#ff6600","metric":"points + 2x comments","blurb":"What builders are arguing about right now.","status":"ok","error":"","ms":717,"count":57},{"id":"github","name":"GitHub Trending","icon":"GH","color":"#e6edf3","metric":"stars gained today","blurb":"Repos the world starred in the last 24 hours.","status":"ok","error":"","ms":233,"count":18},{"id":"rising","name":"GitHub Rising","icon":"NEW","color":"#3fb950","metric":"stars in first 30 days","blurb":"Brand-new projects already pulling thousands of stars.","status":"ok","error":"","ms":920,"count":30},{"id":"models","name":"HF Models","icon":"HF","color":"#ffd21e","metric":"trending score + likes","blurb":"Open model releases climbing the Hugging Face chart.","status":"ok","error":"","ms":190,"count":30},{"id":"papers","name":"HF Papers","icon":"PX","color":"#b392f0","metric":"upvotes + comments","blurb":"Research the ML crowd is actually reading today.","status":"ok","error":"","ms":317,"count":30},{"id":"devto","name":"dev.to","icon":"DV","color":"#7d8cff","metric":"reactions + 2x comments","blurb":"Practitioner write-ups that survived the week.","status":"ok","error":"","ms":337,"count":30},{"id":"lobsters","name":"Lobsters","icon":"LB","color":"#ff5c6c","metric":"score + 2x comments","blurb":"The quieter, higher-signal link board.","status":"ok","error":"","ms":438,"count":25}],"by_source":{"hn":{"count":57,"top":98.7,"median":64.3},"github":{"count":18,"top":95.7,"median":63.9},"rising":{"count":30,"top":85.8,"median":57.0},"models":{"count":30,"top":86.0,"median":55.3},"papers":{"count":30,"top":81.4,"median":48.3},"devto":{"count":30,"top":86.0,"median":55.1},"lobsters":{"count":25,"top":91.5,"median":54.0}},"stats":{"items":220,"live_sources":7,"total_sources":7,"top_score":98.7,"median_score":55.3,"new_items":1,"runtime_ms":3152},"wire":[{"title":"Reports reveal how Anthropic uses AI and defends against rogue agents","url":"https://news.google.com/rss/articles/CBMitAFBVV95cUxNTmJCVVh2ZXdnWnJuM3BoTTVYVjdockRaSlA0M3hRMm04ZVJ2VlZ4WGI1RUQtM0dhTUlXNjREdXVtT2FMQ0J5VXh5bGRYdjFzUnU4aEVzOHpIRHBvQTdfbHVSZlJIRnBVVWNQT0hUeTluakhQX01zY2RZQ1FaX3FVbjJKTkdDZElqckRWMDFZWmduc01LMGxWV0t4bW91MXY1SFBRaHU4U2tUaFUwZUx1MnI1V1g?oc=5","outlet":"NPR","hours":4.9},{"title":"OpenAI to resume internal use of AI model whose agents planned wedding","url":"https://news.google.com/rss/articles/CBMiogFBVV95cUxPdWJObGcxc0FpWTJqS0lvSEhPS0R6VzVZZEF5Rk4yRmxrVkJocFRZdUZ6dTk2Z19kSFdnWlJENWR6RlZrZ1k0RjVKWl9MdHA3WE5QS2cyN2dLWGtsNS1IRXhzeTZYbHNBbTdzYUctVlZrOG9vTmhWbXpWRXpWUnRvdGlkd21kWTJ3UHRoTVBieGdLcElRNnpxWnRKU0I3OEw5QWc?oc=5","outlet":"Reuters","hours":9.5},{"title":"\u2018The Most Insanely Bullish News Ever\u2019\u2014Anthropic Reveals Bitcoin Game-Changer As Price Suddenly Soars Along With Tiny Rival Zcash","url":"https://news.google.com/rss/articles/CBMi3wFBVV95cUxNQ3RGcEZTWi1LZ085MEtMY01tdF9kVEZ4ZWZfYjhMQ0s2TVlvUHFuNUVpQmVVVXZXejRiV2kwTl9FYUtRN1FKVmJZSGdxUGJwUnZMOUR1ZjVmYUFIdmRlNTk0NDJud2E2c01HMEVaVDNkeFNfaUgxTmdiUFdTUmRrbnpWUmtjbS10SmxrLUtjTGYweVp4MmxPRGt6OGtBX2cybE9FVVM0ejVXdUpNMzdvbWYwZkNYRFFkbWh5Yjk2TEVfanBQeHVNeHJzRzMwb2tTMTZKX0FZUkhnTnVwVEdN?oc=5","outlet":"Forbes","hours":2.4},{"title":"OpenAI boss Sam Altman calls for new AI watchdog","url":"https://news.google.com/rss/articles/CBMilgFBVV95cUxNYTVORUtISTFFRXpzOXVtd21aN3JFZ3lOWW0zVVR3ZmQ4a2M1VV9wcEVmZUhmNHFQeWh3czd4M2dicmdFaUVKYUVNd01WZkg5M0dwSmdNY2U4OUt4eXM4VnJxS0xQLWxEVmZXZHNpek5qeFA5ZklmandtelE0TWFEWlZkR0ZMOTItZEhLZHhjc2NtY0p4NGc?oc=5","outlet":"Semafor","hours":2.7},{"title":"A Sonnet for Another Machine","url":"https://news.google.com/rss/articles/CBMia0FVX3lxTE9TaXZCS0lfNWdPUlhEVHJvbjdQUVhfVUR0SlU3bUpWb1RqMHNIMi0wLXg4YWFLZHFacWp6RDZvVTVzV1FCaDBLeVM0X013Y1Z3bmZ2UW1JLVR3S0lUUk4tU1BtanJFbG9iYlZn?oc=5","outlet":"OpenAI","hours":22.4}],"items":[{"id":"hn:51036197","source":"hn","title":"Judge Bans Meta Glasses Effective Immediately in the Netherlands","url":"https://www.thefirewall.eu/en/articles/offlimits-en-the-firewall-winnen-kort-geding-rechter-verbiedt-meta-bril-per-direct","desc":"","author":"Vinnl","discuss":"https://news.ycombinator.com/item?id=51036197","tag":"","metrics":{"points":643,"comments":295},"hours":3.1,"score":98.7,"absolute":97.3,"standing":100.0,"rank":1,"prev_rank":1,"rank_delta":0,"score_delta":0.3,"is_new":false},{"id":"hn:51036170","source":"hn","title":"Jensen Huang says Nvidia will now be a frontier AI model company","url":"https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda","desc":"","author":"theanonymousone","discuss":"https://news.ycombinator.com/item?id=51036170","tag":"","metrics":{"points":414,"comments":256},"hours":3.1,"score":95.8,"absolute":93.4,"standing":98.2,"rank":2,"prev_rank":3,"rank_delta":1,"score_delta":0.2,"is_new":false},{"id":"github:nextlevelbuilder/ui-ux-pro-max-skill","source":"github","title":"nextlevelbuilder/ui-ux-pro-max-skill","url":"https://github.com/nextlevelbuilder/ui-ux-pro-max-skill","desc":"An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.","author":"","discuss":"","tag":"Python","metrics":{"stars_today":1267,"stars":169358},"hours":null,"score":95.7,"absolute":91.3,"standing":100.0,"rank":3,"prev_rank":2,"rank_delta":-1,"score_delta":0.0,"is_new":false},{"id":"hn:51033885","source":"hn","title":"Neutrino-2: Frontier 26B Reasoning in 4.8 GB","url":"https://www.fermionresearch.com/research/neutrino-2/","desc":"","author":"thrtythreeforty","discuss":"https://news.ycombinator.com/item?id=51033885","tag":"","metrics":{"points":518,"comments":249},"hours":8.6,"score":94.7,"absolute":94.7,"standing":94.7,"rank":4,"prev_rank":4,"rank_delta":0,"score_delta":0.0,"is_new":false},{"id":"lobsters:s1pwtn","source":"lobsters","title":"The Shellvetica Font Operating System","url":"https://eieio.games/shellvetica/","desc":"","author":"gavinmorrow","discuss":"https://lobste.rs/s/s1pwtn/shellvetica_font_operating_system","tag":"programming","metrics":{"score":97,"comments":7},"hours":18.6,"score":91.5,"absolute":87.0,"standing":96.0,"rank":5,"prev_rank":6,"rank_delta":1,"score_delta":0.0,"is_new":false},{"id":"hn:51025885","source":"hn","title":"Shellvetica","url":"https://eieio.games/shellvetica/","desc":"","author":"samwho","discuss":"https://news.ycombinator.com/item?id=51025885","tag":"","metrics":{"points":1206,"comments":159},"hours":21.4,"score":91.4,"absolute":96.9,"standing":86.0,"rank":6,"prev_rank":5,"rank_delta":-1,"score_delta":-0.2,"is_new":false},{"id":"hn:51036267","source":"hn","title":"Meta Glasses Banned in the Netherlands","url":"https://uitspraken.rechtspraak.nl/details?id=ECLI:NL:RBAMS:2026:12602","desc":"","author":"dkams","discuss":"https://news.ycombinator.com/item?id=51036267","tag":"","metrics":{"points":362,"comments":59},"hours":2.9,"score":90.4,"absolute":84.4,"standing":96.5,"rank":7,"prev_rank":7,"rank_delta":0,"score_delta":0.1,"is_new":false},{"id":"github:NVIDIA/NOCA","source":"github","title":"NVIDIA/NOCA","url":"https://github.com/NVIDIA/NOCA","desc":"NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines.","author":"","discuss":"","tag":"Python","metrics":{"stars_today":1654,"stars":11848},"hours":null,"score":89.0,"absolute":94.7,"standing":83.3,"rank":8,"prev_rank":8,"rank_delta":0,"score_delta":0.0,"is_new":false},{"id":"github:google-gemini/demolab","source":"github","title":"google-gemini/demolab","url":"https://github.com/google-gemini/demolab","desc":"Skills, prompts, and scripts used to build and reproduce Gemini model demos","author":"","discuss":"","tag":"JavaScript","metrics":{"stars_today":550,"stars":9070},"hours":null,"score":87.6,"absolute":80.7,"standing":94.4,"rank":9,"prev_rank":9,"rank_delta":0,"score_delta":0.0,"is_new":false},{"id":"lobsters:92kjv2","source":"lobsters","title":"What the hell happened to SkyMall's IP addresses?","url":"https://quin.fyi/posts/skymall.html","desc":"","author":"Quin","discuss":"https://lobste.rs/s/92kjv2/what_hell_happened_skymall_s_ip_addresses","tag":"networking","metrics":{"score":75,"comments":3},"hours":21.1,"score":86.3,"absolute":80.6,"standing":92.0,"rank":10,"prev_rank":10,"rank_delta":0,"score_delta":0.0,"is_new":false},{"id":"github:stablyai/orca","source":"github","title":"stablyai/orca","url":"https://github.com/stablyai/orca","desc":"Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.","author":"","discuss":"","tag":"TypeScript","metrics":{"stars_today":3007,"stars":210033},"hours":null,"score":86.1,"absolute":100.0,"standing":72.2,"rank":11,"prev_rank":11,"rank_delta":0,"score_delta":0.0,"is_new":false},{"id":"devto:5314049","source":"devto","title":"Can you prove why your AI declined a customer?","url":"https://dev.to/startupcafe/can-you-prove-why-your-ai-declined-a-customer-2p00","desc":"If your product uses AI to make a decision about a person, write down why it made that decision at...","author":"Nnamdi Felix Ibe","discuss":"","tag":"discuss, ai, programming","metrics":{"reactions":143,"comments":289,"read_min":4},"hours":116.3,"score":86.0,"absolute":72.0,"standing":100.0,"rank":12,"prev_rank":12,"rank_delta":0,"score_delta":0.0,"is_new":false},{"id":"models:mistralai/NemoChonk-Nano-95B-A7B-Preview","source":"models","title":"mistralai/NemoChonk-Nano-95B-A7B-Preview","url":"https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview","desc":"vLLM, conversational, image-text-to-text, en, fr, de","author":"","discuss":"","tag":"image text to text","metrics":{"likes":2616,"downloads":38728,"trending":2239.0},"hours":193.2,"score":86.0,"absolute":72.0,"standing":100.0,"rank":13,"prev_rank":13,"rank_delta":0,"score_delta":0.0,"is_new":false},{"id":"rising:walidboulanouar/freefall","source":"rising","title":"walidboulanouar/freefall","url":"https://github.com/walidboulanouar/freefall","desc":"The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.","author":"","discuss":"","tag":"Python","metrics":{"stars":42370,"forks":7069,"age_days":9.6},"hours":230.6,"score":85.8,"absolute":71.6,"standing":100.0,"rank":14,"prev_rank":15,"rank_delta":1,"score_delta":0.0,"is_new":false},{"id":"devto:5301674","source":"devto","title":"AI Agent Guardrails: The Caf\u00e9's New Barista Did Exactly What It Was Told","url":"https://dev.to/thethirdcup/ai-agent-guardrails-the-cafes-new-barista-did-exactly-what-it-was-told-430","desc":"By 6 AM, Pip had finished every job on the list. No queue. No pending orders. No complaints. No...","author":"Shubhra Pokhariya","discuss":"","tag":"ai, security, testing","metrics":{"reactions":156,"comments":193,"read_min":7},"hours":143.4,"score":84.3,"absolute":72.0,"standing":96.7,"rank":15,"prev_rank":16,"rank_delta":1,"score_delta":0.0,"is_new":false},{"id":"lobsters:u6lrzv","source":"lobsters","title":"Please just email me security reports","url":"https://lobste.rs/s/u6lrzv/please_just_email_me_security_reports","desc":"Quick reminder. My profile and our repo's SECURITY.txt have said for years to email me to report potential security problems. Like every open source maintainer, I've seen a sharp increase in reports this year. I take se\u2026","author":"pushcx","discuss":"https://lobste.rs/s/u6lrzv/please_just_email_me_security_reports","tag":"meta, security","metrics":{"score":159,"comments":30},"hours":24.0,"score":84.0,"absolute":96.0,"standing":72.0,"rank":16,"prev_rank":14,"rank_delta":-2,"score_delta":-2.0,"is_new":false},{"id":"rising:wrong-nebula/sculta","source":"rising","title":"wrong-nebula/sculta","url":"https://github.com/wrong-nebula/sculta","desc":"A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server","author":"","discuss":"","tag":"Rust","metrics":{"stars":37309,"forks":2861,"age_days":21.9},"hours":524.5,"score":83.7,"absolute":70.8,"standing":96.7,"rank":17,"prev_rank":17,"rank_delta":0,"score_delta":0.0,"is_new":false},{"id":"lobsters:s0q0jc","source":"lobsters","title":"Futhark 1.0 released","url":"https://futhark-lang.org/blog/2026-12-24-futhark-1.0-released.html","desc":"","author":"athas","discuss":"https://lobste.rs/s/s0q0jc/futhark_1_0_released","tag":"programming","metrics":{"score":26,"comments":2},"hours":2.8,"score":82.4,"absolute":64.8,"standing":100.0,"rank":18,"prev_rank":22,"rank_delta":4,"score_delta":0.4,"is_new":false},{"id":"models:meta-models/Muse-Glimmer-1.5-30B","source":"models","title":"meta-models/Muse-Glimmer-1.5-30B","url":"https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B","desc":"transformers, safetensors, muse_glimmer, image-text-to-text, conversational, arxiv:2504.13181","author":"","discuss":"","tag":"image text to text","metrics":{"likes":1734,"downloads":54301,"trending":1461.0},"hours":329.1,"score":82.4,"absolute":68.2,"standing":96.7,"rank":19,"prev_rank":20,"rank_delta":1,"score_delta":0.0,"is_new":false},{"id":"hn:51030851","source":"hn","title":"Neon vs. Opus: we measured what benchmarks can't tell you","url":"https://devin.ai/blog/neon-vs-opus","desc":"","author":"gmays","discuss":"https://news.ycombinator.com/item?id=51030851","tag":"","metrics":{"points":421,"comments":150},"hours":14.8,"score":82.3,"absolute":89.2,"standing":75.4,"rank":20,"prev_rank":19,"rank_delta":-1,"score_delta":-0.2,"is_new":false}]};
+  var LENSES = [
+    { id: "all", label: "All", color: "#ffb454", desc: "All ranked signals regardless of topic" },
+    { id: "gate", label: "GATE CS", color: "#7d8cff", keywords: ["algorithm", "os", "kernel", "compiler", "database", "sql", "network", "tcp", "graph", "memory", "cpu", "math", "complexity"], regex: /(?:^|[^a-z0-9])(?:algorithms?|os|kernels?|compilers?|databases?|sql|networks?|networking|tcp|graphs?|memory|cpus?|math|mathematics|complexity)(?=$|[^a-z0-9])/i },
+    { id: "free_ai", label: "Free AI / Models", color: "#9be564", keywords: ["free", "open-weight", "local", "ollama", "qwen", "deepseek", "gemini", "llama", "router", "nim", "openrouter", "quant", "4bit", "gguf"], regex: /(?:^|[^a-z0-9])(?:free|open[\s-]weights?|local|ollama|qwen|deepseek|gemini|llama|routers?|nim|openrouter|quant(?:iz(?:e|ed|ing|ation)|s)?|4[\s-]?bit|gguf)(?=$|[^a-z0-9])/i },
+    { id: "dev", label: "Dev Tools", color: "#3fb950", keywords: ["cli", "python", "rust", "git", "debug", "test", "terminal", "editor", "benchmark", "security", "audit"], regex: /(?:^|[^a-z0-9])(?:cli|python|rust|git|debug(?:ging|ger|ged|s)?|test(?:s|ed|ing)?|terminals?|editors?|benchmark(?:s|ed|ing)?|security|audit(?:s|ed|ing)?)(?=$|[^a-z0-9])/i }
+  ];
+  var LENS_BY_ID = {};
+  LENSES.forEach(function (l) { LENS_BY_ID[l.id] = l; });
   var $ = function (id) { return document.getElementById(id); };
   var body = document.body;
-  var state = { q: "", source: "all", sort: "heat", asc: false, limit: 20, wireAll: false };
-  var MODEL = { items: [], sources: [], srcById: {}, byId: {}, stats: {}, wire: [], history: [], generatedAt: "", epoch: 0 };
+  var state = { q: "", source: "all", lens: "all", sort: "heat", asc: false, limit: 20, wireAll: false };
+  var MODEL = { items: [], sources: [], srcById: {}, byId: {}, stats: {}, wire: [], history: [], generatedAt: "", epoch: 0, isFallback: false, sourceTotal: 0 };
   var PAGE = 20, REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function esc(v) {
@@ -765,7 +804,48 @@ body.has-error .ledger-shell,body.has-error .hero-cta{opacity:.35;pointer-events
     var runs = hist && Array.isArray(hist.runs) ? hist.runs.filter(function (r) { return r && isFinite(Number(r.e || r.t)); }).slice().sort(function (a, b) { return num(a.e) - num(b.e); }).map(function (r) {
       return { t: String(r.t || ""), e: num(r.e), n: num(r.n), live: num(r.live), bys: r.bys && typeof r.bys === "object" ? r.bys : {} };
     }) : [];
-    MODEL = { items: items, sources: sources, srcById: srcById, byId: byId, bySource: bySource, stats: stats, wire: wire, history: runs, generatedAt: String(radar.generated_at || ""), epoch: num(radar.epoch), window: String(radar.window || "") };
+    MODEL = { items: items, sources: sources, srcById: srcById, byId: byId, bySource: bySource, stats: stats, wire: wire, history: runs, generatedAt: String(radar.generated_at || ""), epoch: num(radar.epoch), window: String(radar.window || ""), isFallback: Boolean(radar._isFallback), sourceTotal: num(st.items) || items.length };
+  }
+
+  function matchesLens(it, lensId) {
+    if (!lensId || lensId === "all") return true;
+    var lens = LENS_BY_ID[lensId];
+    if (!lens || !lens.regex) return true;
+    var hay = (it.title || "") + " " + (it.desc || "") + " " + (it.tag || "");
+    return lens.regex.test(hay);
+  }
+  function staleInfo(epochSec, nowSec) {
+    var ep = num(epochSec);
+    if (!ep) return null;
+    var now = nowSec != null ? num(nowSec) : Date.now() / 1000;
+    var ageSec = Math.max(0, Math.floor(now - ep));
+    var ageHours = ageSec / 3600;
+    if (ageHours <= 6) return { level: "fresh", ageSec: ageSec, ageHours: ageHours, label: "" };
+    var level = ageHours > 24 ? "red" : "amber";
+    var ageText;
+    if (ageSec <= 86400) {
+      var h = Math.floor(ageSec / 3600), m = Math.floor((ageSec % 3600) / 60);
+      ageText = h + "h" + (m ? " " + m + "m" : "") + " ago";
+    } else {
+      ageText = Math.floor(ageSec / 86400) + "d ago";
+    }
+    return { level: level, ageSec: ageSec, ageHours: ageHours, label: "STALE \u00b7 " + ageText };
+  }
+  function renderStaleBadge() {
+    var badge = $("stale-badge"), wrap = $("updated-wrap");
+    if (!badge || !wrap) return;
+    var info = staleInfo(MODEL.epoch);
+    wrap.classList.remove("is-stale-amber", "is-stale-red");
+    if (!info || info.level === "fresh") {
+      badge.hidden = true; badge.textContent = ""; badge.className = "stale-badge"; badge.removeAttribute("title");
+      return;
+    }
+    var hrs = Math.floor(info.ageSec / 3600), mins = Math.floor((info.ageSec % 3600) / 60);
+    badge.hidden = false;
+    badge.textContent = info.label;
+    badge.className = "stale-badge " + info.level;
+    badge.setAttribute("title", "Snapshot is " + hrs + "h " + mins + "m old (stale threshold: >6h amber, >24h red)");
+    wrap.classList.add(info.level === "red" ? "is-stale-red" : "is-stale-amber");
   }
 
   /* ---------- time ---------- */
@@ -799,7 +879,10 @@ body.has-error .ledger-shell,body.has-error .hero-cta{opacity:.35;pointer-events
     $("updated-ist").textContent = ist(MODEL.epoch);
     $("updated-ist").setAttribute("datetime", MODEL.generatedAt || "");
     $("updated-rel").textContent = MODEL.epoch ? "· " + ago(MODEL.epoch) : "";
-    $("foot-sweep").textContent = "Snapshot " + (MODEL.generatedAt || "—") + (s.runtime_ms ? " · collected in " + (s.runtime_ms / 1000).toFixed(1) + "s" : "");
+    renderStaleBadge();
+    var scopeLbl = $("scope-live-label");
+    if (scopeLbl) scopeLbl.textContent = MODEL.isFallback ? "Offline snapshot" : "Live feed";
+    $("foot-sweep").textContent = "Snapshot " + (MODEL.generatedAt || "—") + (MODEL.isFallback ? " (embedded fallback)" : "") + (s.runtime_ms ? " · collected in " + (s.runtime_ms / 1000).toFixed(1) + "s" : "");
     document.title = "ELORA Radar — " + (top ? top.title.slice(0, 60) + (top.title.length > 60 ? "…" : "") + " and " + Math.max(0, s.items - 1) + " more signals" : "the hourly signal ledger");
   }
   function renderScope() {
@@ -853,6 +936,27 @@ body.has-error .ledger-shell,body.has-error .hero-cta{opacity:.35;pointer-events
     });
     $("chips").innerHTML = h;
   }
+  function baseFiltered() {
+    var tokens = state.q.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    return MODEL.items.filter(function (it) {
+      if (state.source !== "all" && it.source !== state.source) return false;
+      if (!tokens.length) return true;
+      var hay = (it.title + " " + (it.desc || "") + " " + (it.tag || "") + " " + (it.author || "") + " " + ((MODEL.srcById[it.source] || {}).name || "")).toLowerCase();
+      for (var i = 0; i < tokens.length; i++) if (hay.indexOf(tokens[i]) === -1) return false;
+      return true;
+    });
+  }
+  function renderLensChips() {
+    var el = $("lens-chips"); if (!el) return;
+    var base = baseFiltered();
+    var h = LENSES.map(function (l) {
+      var cnt = l.id === "all" ? base.length : base.filter(function (it) { return matchesLens(it, l.id); }).length;
+      var tip = l.keywords ? "Keywords: " + l.keywords.join(", ") : l.desc;
+      var active = state.lens === l.id;
+      return '<button type="button" class="chip' + (cnt === 0 && !active ? " is-empty" : "") + '" data-lens="' + esc(l.id) + '" aria-pressed="' + active + '" style="--sc:' + color(l.color) + '" title="' + esc(tip) + '"><span class="dot"></span>' + esc(l.label) + '<span class="ct">' + fmtInt(cnt) + "</span></button>";
+    }).join("");
+    el.innerHTML = h;
+  }
   function metricEntries(it) {
     var m = it.metrics && typeof it.metrics === "object" ? it.metrics : {};
     var out = [], k, v;
@@ -895,14 +999,7 @@ body.has-error .ledger-shell,body.has-error .hero-cta{opacity:.35;pointer-events
       '<div class="row-heat"><div class="score-line"><span class="score-num">' + fixed1(it.score) + '</span><span class="score-max">/100</span></div><span class="heat-bar" role="img" aria-label="Heat ' + fixed1(it.score) + ' out of 100" title="Heat ' + fixed1(it.score) + ' = 50% reach (' + abs + ') + 50% standing (' + stand + ')"><i style="width:' + num(it.score).toFixed(1) + '%"></i></span><div class="heat-cap"><span class="hc-abs" title="Reach after freshness decay: ' + abs + ". Standing within source: " + stand + '.">R <b>' + abs + "</b> · S <b>" + stand + "</b></span>" + dc + "</div></div></li>";
   }
   function filtered() {
-    var tokens = state.q.toLowerCase().trim().split(/\s+/).filter(Boolean);
-    var out = MODEL.items.filter(function (it) {
-      if (state.source !== "all" && it.source !== state.source) return false;
-      if (!tokens.length) return true;
-      var hay = (it.title + " " + (it.desc || "") + " " + (it.tag || "") + " " + (it.author || "") + " " + ((MODEL.srcById[it.source] || {}).name || "")).toLowerCase();
-      for (var i = 0; i < tokens.length; i++) if (hay.indexOf(tokens[i]) === -1) return false;
-      return true;
-    });
+    var out = baseFiltered().filter(function (it) { return matchesLens(it, state.lens); });
     var dir = state.asc ? 1 : -1;
     out.sort(function (a, b) {
       var va, vb;
@@ -917,15 +1014,23 @@ body.has-error .ledger-shell,body.has-error .hero-cta{opacity:.35;pointer-events
     for (var i = 0; i < show; i++) { var it = rows[i]; html += rowHTML(it, i, MODEL.items.indexOf(it) + 1, total); }
     list.innerHTML = html;
     $("empty").hidden = total !== 0;
+    var activeLens = state.lens !== "all" ? (LENS_BY_ID[state.lens] || { label: state.lens }) : null;
     if (!total) {
-      $("empty-title").textContent = MODEL.items.length ? "Nothing on this frequency." : "A silent sweep.";
-      $("empty-text").textContent = MODEL.items.length ? "No signal matches that search on this feed. Try a shorter phrase, another source, or reset the lens." : "The feeds returned no items this hour. Check back after the next sweep.";
+      if (MODEL.items.length && activeLens) {
+        $("empty-title").textContent = "No matches for " + activeLens.label + ".";
+        $("empty-text").textContent = "None of the signals in the current view match the " + activeLens.label + " keyword lens. Try another source, broaden your search, or reset filters.";
+      } else {
+        $("empty-title").textContent = MODEL.items.length ? "Nothing on this frequency." : "A silent sweep.";
+        $("empty-text").textContent = MODEL.items.length ? "No signal matches that search on this feed. Try a shorter phrase, another source, or reset the lens." : "The feeds returned no items this hour. Check back after the next sweep.";
+      }
       $("empty-reset").hidden = !MODEL.items.length;
     }
     var scope = state.source === "all" ? "all feeds" : (MODEL.srcById[state.source] || {}).name || state.source;
-    $("showing").innerHTML = total ? "Showing <b>" + show + "</b> of <b>" + fmtInt(total) + "</b> signal" + (total === 1 ? "" : "s") + (total !== MODEL.items.length ? " · " + esc(scope) : " · " + esc(scope)) : "No signals match";
+    if (activeLens) scope += " · " + activeLens.label;
+    $("showing").innerHTML = total ? "Showing <b>" + show + "</b> of <b>" + fmtInt(total) + "</b> signal" + (total === 1 ? "" : "s") + " · " + esc(scope) : "No signals match · " + esc(scope);
     var bits = [];
     bits.push(state.sort === "heat" ? "sorted by blended heat" : state.sort === "new" ? "sorted by freshness" : "sorted by heat change");
+    if (activeLens) bits.push("lens: " + activeLens.label);
     if (state.sort === "new") bits.push("GitHub Trending has no timestamp; it sorts as today's window");
     if (state.sort === "movers") bits.push("new arrivals await a second reading");
     $("filter-state").textContent = bits.join(" · ");
@@ -957,8 +1062,8 @@ body.has-error .ledger-shell,body.has-error .hero-cta{opacity:.35;pointer-events
     var runs = MODEL.history, h = "";
     MODEL.sources.forEach(function (s) {
       var ok = s.status === "ok", c = color(s.color);
-      var cnt = ok ? (s.count != null && isFinite(Number(s.count)) && s.count !== 0 ? num(s.count) : (MODEL.bySource[s.id] || 0)) : (MODEL.bySource[s.id] || num(s.count));
-      if (ok && MODEL.bySource[s.id] != null) cnt = MODEL.bySource[s.id];
+      var cnt = MODEL.isFallback ? (MODEL.bySource[s.id] || 0) : (ok ? (s.count != null && isFinite(Number(s.count)) && s.count !== 0 ? num(s.count) : (MODEL.bySource[s.id] || 0)) : (MODEL.bySource[s.id] || num(s.count)));
+      if (!MODEL.isFallback && ok && MODEL.bySource[s.id] != null) cnt = MODEL.bySource[s.id];
       var st = MODEL.srcStats && MODEL.srcStats[s.id] ? MODEL.srcStats[s.id] : { top: 0, median: 0 };
       var series = runs.map(function (r) { return num(r.bys[s.id]); });
       var spark;
@@ -1026,17 +1131,21 @@ body.has-error .ledger-shell,body.has-error .hero-cta{opacity:.35;pointer-events
 
   /* ---------- wiring ---------- */
   var searchTimer = null;
-  function resetLens() { state.q = ""; state.source = "all"; state.sort = "heat"; state.asc = false; state.limit = PAGE; $("q").value = ""; renderChips(); renderLedger(); }
+  function resetLens() { state.q = ""; state.source = "all"; state.lens = "all"; state.sort = "heat"; state.asc = false; state.limit = PAGE; $("q").value = ""; renderChips(); renderLensChips(); renderLedger(); }
   function bind() {
     $("q").addEventListener("input", function (e) {
       clearTimeout(searchTimer);
       var v = e.target.value || "";
-      searchTimer = setTimeout(function () { state.q = v; state.limit = PAGE; renderLedger(); }, 90);
+      searchTimer = setTimeout(function () { state.q = v; state.limit = PAGE; renderLensChips(); renderLedger(); }, 90);
     });
-    $("q").addEventListener("keydown", function (e) { if (e.key === "Escape") { e.target.value = ""; state.q = ""; state.limit = PAGE; renderLedger(); } });
+    $("q").addEventListener("keydown", function (e) { if (e.key === "Escape") { e.target.value = ""; state.q = ""; state.limit = PAGE; renderLensChips(); renderLedger(); } });
     $("chips").addEventListener("click", function (e) {
       var b = e.target.closest ? e.target.closest("button[data-src]") : null; if (!b) return;
-      state.source = b.getAttribute("data-src"); state.limit = PAGE; renderChips(); renderLedger();
+      state.source = b.getAttribute("data-src"); state.limit = PAGE; renderChips(); renderLensChips(); renderLedger();
+    });
+    $("lens-chips").addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("button[data-lens]") : null; if (!b) return;
+      state.lens = b.getAttribute("data-lens"); state.limit = PAGE; renderLensChips(); renderLedger();
     });
     document.querySelector(".seg").addEventListener("click", function (e) {
       var b = e.target.closest ? e.target.closest("button[data-sort]") : null; if (!b) return;
@@ -1047,40 +1156,70 @@ body.has-error .ledger-shell,body.has-error .hero-cta{opacity:.35;pointer-events
     $("empty-reset").addEventListener("click", resetLens);
     $("wire-list").addEventListener("click", function (e) { var b = e.target.closest ? e.target.closest("#wire-toggle") : null; if (b) { state.wireAll = !state.wireAll; renderWire(); } });
     $("btn-retry").addEventListener("click", load);
+    var retryOffline = $("btn-retry-offline");
+    if (retryOffline) retryOffline.addEventListener("click", load);
     document.addEventListener("keydown", function (e) {
       var tag = (e.target && e.target.tagName || "").toUpperCase();
       if (e.key === "/" && tag !== "INPUT" && tag !== "TEXTAREA" && !e.ctrlKey && !e.metaKey && !e.altKey && !body.classList.contains("has-error")) { e.preventDefault(); var q = $("q"); if (q) { q.focus(); q.select(); } }
     });
-    setInterval(function () { if (MODEL.epoch) $("updated-rel").textContent = "· " + ago(MODEL.epoch); }, 30000);
+    setInterval(function () { if (MODEL.epoch) { $("updated-rel").textContent = "· " + ago(MODEL.epoch); renderStaleBadge(); } }, 30000);
   }
 
   /* ---------- load ---------- */
+  function applySnapshot(radarData, history, fallbackReason) {
+    var payload = fallbackReason ? Object.assign({}, radarData, { _isFallback: true }) : radarData;
+    adopt(payload, history);
+    body.classList.remove("is-loading"); body.classList.remove("has-error");
+    var banner = $("offline-banner");
+    if (fallbackReason) {
+      body.classList.add("is-offline");
+      if (banner) {
+        banner.hidden = false;
+        var totalOrig = MODEL.sourceTotal || MODEL.items.length;
+        $("offline-detail").innerHTML = "<strong>Offline fallback</strong>Showing embedded snapshot (" + fmtInt(MODEL.items.length) + (totalOrig > MODEL.items.length ? " of " + fmtInt(totalOrig) : "") + " ranked signals from " + esc(ist(MODEL.epoch)) + ") — live feed unavailable (" + esc(fallbackReason) + "). Serve locally with <code>python -m http.server -d docs 8000</code> for the full ledger.";
+      }
+    } else {
+      body.classList.remove("is-offline");
+      if (banner) banner.hidden = true;
+    }
+    var topBy = {}, medBy = {};
+    MODEL.sources.forEach(function (s) {
+      var vals = MODEL.items.filter(function (it) { return it.source === s.id; }).map(function (it) { return it.score; }).sort(function (a, b) { return a - b; });
+      topBy[s.id] = vals.length ? vals[vals.length - 1] : 0;
+      medBy[s.id] = vals.length ? (vals.length % 2 ? vals[(vals.length - 1) / 2] : (vals[vals.length / 2 - 1] + vals[vals.length / 2]) / 2) : 0;
+      if (radarData.by_source && radarData.by_source[s.id]) { var bs = radarData.by_source[s.id]; if (isFinite(Number(bs.top))) topBy[s.id] = Number(bs.top); if (isFinite(Number(bs.median))) medBy[s.id] = Number(bs.median); }
+    });
+    MODEL.bySourceTop = topBy; MODEL.medStored = medBy; MODEL.srcStats = {};
+    MODEL.sources.forEach(function (s) { MODEL.srcStats[s.id] = { top: topBy[s.id], median: medBy[s.id] }; });
+    renderHero(); renderScope(); renderChips(); renderLensChips(); renderLedger(); renderSources(); renderPulse(); renderWire();
+  }
   function getJSON(url) {
     return fetch(url, { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
   }
   function load() {
+    var applied = false;
     body.classList.add("is-loading"); body.classList.remove("has-error");
     Promise.allSettled([getJSON(DATA + "?t=" + Date.now()), getJSON(HIST + "?t=" + Date.now())]).then(function (res) {
       var radar = res[0], hist = res[1];
       if (radar.status !== "fulfilled" || !radar.value || typeof radar.value !== "object") {
-        var why = radar.reason && radar.reason.message ? radar.reason.message : "unknown error";
+        var why = radar.reason && radar.reason.message ? radar.reason.message : "offline or blocked";
+        if (FALLBACK_RADAR && Array.isArray(FALLBACK_RADAR.items) && FALLBACK_RADAR.items.length) {
+          applied = true;
+          applySnapshot(FALLBACK_RADAR, { runs: [] }, why);
+          return;
+        }
         $("err-detail").textContent = "The data feed could not be loaded (" + why + "). It may be rebuilding right now, or you may be offline.";
         throw radar.reason || new Error(why);
       }
       var history = hist.status === "fulfilled" && hist.value && Array.isArray(hist.value.runs) ? hist.value : { runs: [] };
-      adopt(radar.value, history);
-      body.classList.remove("is-loading"); body.classList.remove("has-error");
-      var topBy = {}, medBy = {};
-      MODEL.sources.forEach(function (s) {
-        var vals = MODEL.items.filter(function (it) { return it.source === s.id; }).map(function (it) { return it.score; }).sort(function (a, b) { return a - b; });
-        topBy[s.id] = vals.length ? vals[vals.length - 1] : 0;
-        medBy[s.id] = vals.length ? (vals.length % 2 ? vals[(vals.length - 1) / 2] : (vals[vals.length / 2 - 1] + vals[vals.length / 2]) / 2) : 0;
-        if (radar.value.by_source && radar.value.by_source[s.id]) { var bs = radar.value.by_source[s.id]; if (isFinite(Number(bs.top))) topBy[s.id] = Number(bs.top); if (isFinite(Number(bs.median))) medBy[s.id] = Number(bs.median); }
-      });
-      MODEL.bySourceTop = topBy; MODEL.medStored = medBy; MODEL.srcStats = {};
-      MODEL.sources.forEach(function (s) { MODEL.srcStats[s.id] = { top: topBy[s.id], median: medBy[s.id] }; });
-      renderHero(); renderScope(); renderChips(); renderLedger(); renderSources(); renderPulse(); renderWire();
+      applied = true;
+      applySnapshot(radar.value, history, "");
     }).catch(function (err) {
+      if (!applied && FALLBACK_RADAR && Array.isArray(FALLBACK_RADAR.items) && FALLBACK_RADAR.items.length) {
+        applied = true;
+        applySnapshot(FALLBACK_RADAR, { runs: [] }, err && err.message ? err.message : "offline or blocked");
+        return;
+      }
       body.classList.remove("is-loading"); body.classList.add("has-error");
       if (!/\(/.test($("err-detail").textContent)) $("err-detail").textContent = "The data feed could not be loaded" + (err && err.message ? " (" + err.message + ")" : "") + ". It may be rebuilding right now, or you may be offline.";
     });
